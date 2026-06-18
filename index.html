@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Custom bracket builder — create March Madness-style tournament brackets for anything." />
+  <title>BracketForge — Build Your Own Bracket</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1426'/%3E%3Cpath d='M14 18h12v6h8v-6h12v28H34v-6h-8v6H14z' fill='%2300C2FF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="classic-sports" data-view="home">
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="BracketForge home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 11 L14 11 L14 18 L20 18"/>
+            <path d="M8 29 L14 29 L14 22 L20 22"/>
+            <path d="M32 11 L26 11 L26 18 L20 18"/>
+            <path d="M32 29 L26 29 L26 22 L20 22"/>
+          </g>
+          <circle cx="20" cy="20" r="2.6" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Bracket<span class="brand-accent">Forge</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#builder" data-nav="builder">Builder</a>
+        <a href="#templates" data-nav="templates">Templates</a>
+        <a href="#about" data-nav="about">About</a>
+      </nav>
+
+      <div class="header-cta">
+        <label class="theme-picker" aria-label="Theme">
+          <span class="visually-hidden">Theme</span>
+          <select id="theme-select">
+            <option value="classic-sports">Classic Sports</option>
+            <option value="march-madness">March Madness</option>
+            <option value="dark-arena">Dark Arena</option>
+            <option value="championship-gold">Championship Gold</option>
+            <option value="retro-gym">Retro Gym</option>
+            <option value="minimal-clean">Minimal Clean</option>
+            <option value="neon-competition">Neon Competition</option>
+            <option value="college-style">College Style</option>
+          </select>
+        </label>
+        <a href="#builder" class="btn btn-primary btn-compact" data-nav="builder">Start Building</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =============== HOME =============== -->
+    <section id="home" class="view view-home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">March Madness-style brackets for anything</span>
+            <h1 id="home-title" class="hero-title">
+              Build Your Own <span class="accent-text">Bracket.</span>
+            </h1>
+            <p class="hero-sub">
+              Pick a size, add your own entries, and theme it however you want. Sports, movies,
+              snacks, friend-group showdowns — turn anything into a tournament.
+            </p>
+            <div class="hero-actions">
+              <a href="#builder" class="btn btn-primary" data-nav="builder" data-action="hero-start">Create a Bracket</a>
+              <a href="#templates" class="btn btn-ghost" data-nav="templates">Try a Demo</a>
+            </div>
+            <ul class="hero-feats">
+              <li><span class="dot"></span>4, 8, 16, 32, 64 slot brackets</li>
+              <li><span class="dot"></span>Click winners to advance</li>
+              <li><span class="dot"></span>8 polished visual themes</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <!-- Miniature bracket as hero art -->
+            <svg class="hero-bracket" viewBox="0 0 560 420" role="img">
+              <defs>
+                <linearGradient id="heroLine" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.15"/>
+                  <stop offset="60%" stop-color="var(--c-accent)" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.4"/>
+                </linearGradient>
+              </defs>
+              <!-- Round 1 left -->
+              <g class="hb-col">
+                <rect x="10"  y="20"  width="110" height="34" rx="6"/>
+                <rect x="10"  y="80"  width="110" height="34" rx="6"/>
+                <rect x="10"  y="170" width="110" height="34" rx="6"/>
+                <rect x="10"  y="230" width="110" height="34" rx="6"/>
+                <rect x="10"  y="320" width="110" height="34" rx="6"/>
+                <rect x="10"  y="380" width="110" height="34" rx="6"/>
+              </g>
+              <!-- Round 2 left -->
+              <g class="hb-col">
+                <rect x="160" y="50"  width="110" height="34" rx="6"/>
+                <rect x="160" y="200" width="110" height="34" rx="6"/>
+                <rect x="160" y="350" width="110" height="34" rx="6"/>
+              </g>
+              <!-- Final/center -->
+              <g class="hb-col">
+                <rect x="225" y="125" width="110" height="34" rx="6" class="hb-win"/>
+                <rect x="225" y="275" width="110" height="34" rx="6"/>
+              </g>
+              <!-- Round 2 right -->
+              <g class="hb-col">
+                <rect x="290" y="50"  width="110" height="34" rx="6"/>
+                <rect x="290" y="200" width="110" height="34" rx="6"/>
+                <rect x="290" y="350" width="110" height="34" rx="6"/>
+              </g>
+              <!-- Round 1 right -->
+              <g class="hb-col">
+                <rect x="440" y="20"  width="110" height="34" rx="6"/>
+                <rect x="440" y="80"  width="110" height="34" rx="6"/>
+                <rect x="440" y="170" width="110" height="34" rx="6"/>
+                <rect x="440" y="230" width="110" height="34" rx="6"/>
+                <rect x="440" y="320" width="110" height="34" rx="6"/>
+                <rect x="440" y="380" width="110" height="34" rx="6"/>
+              </g>
+              <!-- Connectors -->
+              <g class="hb-lines" stroke="url(#heroLine)" fill="none" stroke-width="2">
+                <path d="M120 37 H140 V67  H160"/>
+                <path d="M120 97 H140 V67  H160"/>
+                <path d="M120 187 H140 V217 H160"/>
+                <path d="M120 247 H140 V217 H160"/>
+                <path d="M120 337 H140 V367 H160"/>
+                <path d="M120 397 H140 V367 H160"/>
+                <path d="M270 67 H280 V142 H295"/>
+                <path d="M270 217 H280 V142 H295"/>
+                <path d="M440 37 H420 V67  H400"/>
+                <path d="M440 97 H420 V67  H400"/>
+                <path d="M440 187 H420 V217 H400"/>
+                <path d="M440 247 H420 V217 H400"/>
+                <path d="M440 337 H420 V367 H400"/>
+                <path d="M440 397 H420 V367 H400"/>
+                <path d="M290 67 H280 V142 H265"/>
+                <path d="M290 217 H280 V142 H265"/>
+              </g>
+              <!-- Champion crown dot -->
+              <circle cx="280" cy="142" r="6" class="hb-crown"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="container feat-grid" aria-label="Feature highlights">
+        <article class="feat-card">
+          <svg viewBox="0 0 24 24" class="feat-ico" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Any bracket size</h3>
+          <p>From a 4-pick showdown to a full 64-slot field. Built to stay readable at every scale.</p>
+        </article>
+        <article class="feat-card">
+          <svg viewBox="0 0 24 24" class="feat-ico" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Custom entries</h3>
+          <p>Type names one by one or paste an entire list. Shuffle, reset, or re-seed in a click.</p>
+        </article>
+        <article class="feat-card">
+          <svg viewBox="0 0 24 24" class="feat-ico" aria-hidden="true"><path d="M12 3l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Click to advance</h3>
+          <p>Pick winners round by round. The champion lights up at the center of the arena.</p>
+        </article>
+        <article class="feat-card">
+          <svg viewBox="0 0 24 24" class="feat-ico" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>8 polished themes</h3>
+          <p>Swap between sports, retro, neon, minimal, and championship looks without losing your data.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =============== BUILDER =============== -->
+    <section id="builder" class="view view-builder" aria-labelledby="builder-title" hidden>
+      <div class="container builder-head">
+        <div class="title-group">
+          <h1 id="builder-title" class="page-title">Bracket Builder</h1>
+          <p class="page-sub">Configure your tournament, add entries, and click to advance winners.</p>
+        </div>
+
+        <div class="event-title-wrap">
+          <label for="event-title" class="visually-hidden">Event title</label>
+          <input id="event-title" class="event-title" type="text" placeholder="My Tournament" maxlength="60" />
+          <span class="event-title-hint">Event title</span>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <!-- LEFT: Controls -->
+        <aside class="controls card" aria-label="Bracket controls">
+
+          <section class="ctrl-block">
+            <h2 class="ctrl-title">Bracket size</h2>
+            <div class="size-grid" role="radiogroup" aria-label="Bracket size">
+              <button class="size-btn" type="button" role="radio" aria-checked="false" data-size="4">4</button>
+              <button class="size-btn" type="button" role="radio" aria-checked="false" data-size="8">8</button>
+              <button class="size-btn is-active" type="button" role="radio" aria-checked="true" data-size="16">16</button>
+              <button class="size-btn" type="button" role="radio" aria-checked="false" data-size="32">32</button>
+              <button class="size-btn" type="button" role="radio" aria-checked="false" data-size="64">64</button>
+            </div>
+            <p class="ctrl-hint" id="size-hint">16 slots · 4 rounds · Single elimination</p>
+          </section>
+
+          <section class="ctrl-block">
+            <h2 class="ctrl-title">Layout</h2>
+            <div class="layout-grid" role="radiogroup" aria-label="Bracket layout">
+              <button class="layout-btn is-active" type="button" role="radio" aria-checked="true" data-layout="single">
+                <svg viewBox="0 0 24 16" class="layout-ico" aria-hidden="true"><rect x="1"  y="2"  width="5" height="3" rx="1"/><rect x="1"  y="11" width="5" height="3" rx="1"/><rect x="10" y="6.5" width="5" height="3" rx="1"/><rect x="19" y="6.5" width="4" height="3" rx="1" class="hl"/><path d="M6 3.5 H9 V8 H10 M6 12.5 H9 V8 H10 M15 8 H19" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+                <span>Single</span>
+              </button>
+              <button class="layout-btn" type="button" role="radio" aria-checked="false" data-layout="two-sided">
+                <svg viewBox="0 0 24 16" class="layout-ico" aria-hidden="true"><rect x="1" y="3" width="4" height="3" rx="1"/><rect x="1" y="10" width="4" height="3" rx="1"/><rect x="19" y="3" width="4" height="3" rx="1"/><rect x="19" y="10" width="4" height="3" rx="1"/><rect x="10" y="6.5" width="4" height="3" rx="1" class="hl"/><path d="M5 4.5 H7 V8 H10 M5 11.5 H7 V8 H10 M14 8 H17 M19 4.5 H17 V8 H14 M19 11.5 H17 V8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+                <span>2 sides</span>
+              </button>
+              <button class="layout-btn" type="button" role="radio" aria-checked="false" data-layout="four-regions">
+                <svg viewBox="0 0 24 16" class="layout-ico" aria-hidden="true"><rect x="1" y="1"  width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="15" y="1"  width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1" y="10" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="15" y="10" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><rect x="10" y="6.5" width="4" height="3" rx="1" class="hl"/></svg>
+                <span>4 regions</span>
+              </button>
+              <button class="layout-btn" type="button" role="radio" aria-checked="false" data-layout="eight-sections">
+                <svg viewBox="0 0 24 16" class="layout-ico" aria-hidden="true"><rect x="1"  y="1"  width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="1"  width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13.5" y="1"  width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="19" y="1"  width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="1"  y="12" width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="12" width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13.5" y="12" width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="19" y="12" width="4" height="3" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="10" y="6.5" width="4" height="3" rx="1" class="hl"/></svg>
+                <span>8 sections</span>
+              </button>
+            </div>
+            <p class="ctrl-hint" id="layout-hint">One continuous horizontal bracket.</p>
+          </section>
+
+          <section class="ctrl-block ctrl-block-entries">
+            <div class="ctrl-title-row">
+              <h2 class="ctrl-title">Entries</h2>
+              <button class="linkish" type="button" id="toggle-bulk">Bulk paste</button>
+            </div>
+
+            <div class="entries-list" id="entries-list" aria-live="polite"></div>
+
+            <div class="bulk-paste" id="bulk-paste" hidden>
+              <label for="bulk-textarea" class="small-label">Paste one entry per line</label>
+              <textarea id="bulk-textarea" rows="6" placeholder="Team Aurora&#10;Red Kestrels&#10;Blue Meridians&#10;..."></textarea>
+              <div class="bulk-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="bulk-apply">Apply</button>
+                <button type="button" class="btn btn-link btn-sm" id="bulk-cancel">Cancel</button>
+              </div>
+            </div>
+
+            <div class="ctrl-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-shuffle">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M3 7h4l10 10h4M3 17h4L17 7h4M17 3l4 4-4 4M17 13l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Shuffle
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Clear entries
+              </button>
+            </div>
+          </section>
+
+          <section class="ctrl-block">
+            <h2 class="ctrl-title">Bracket</h2>
+            <div class="ctrl-actions stacked">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-wins">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M3 12a9 9 0 1 0 3-6.7L3 8V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Reset advances
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-all">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Start over
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-print">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M6 9V3h12v6M6 17H4v-7h16v7h-2M8 13h8v7H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Print / Save PDF
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-download-svg">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download SVG
+              </button>
+            </div>
+          </section>
+        </aside>
+
+        <!-- RIGHT: Live preview -->
+        <section class="preview-wrap" aria-label="Live bracket preview">
+          <header class="preview-head">
+            <div class="preview-meta">
+              <span class="preview-event" id="preview-event">My Tournament</span>
+              <span class="preview-sub" id="preview-sub">Single elimination · 16 slots</span>
+            </div>
+            <div class="preview-legend">
+              <span class="legend-item"><span class="legend-chip"></span>Click to advance · Drag to pan</span>
+            </div>
+          </header>
+
+          <div class="preview-scroll" id="preview-scroll">
+            <div class="bracket-host" id="bracket"></div>
+          </div>
+
+          <footer class="preview-foot">
+            <div class="champ-wrap" id="champ-wrap">
+              <div class="champ-label">Champion</div>
+              <div class="champ-name" id="champ-name">—</div>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </section>
+
+    <!-- =============== TEMPLATES =============== -->
+    <section id="templates" class="view view-templates" aria-labelledby="tpl-title" hidden>
+      <div class="container">
+        <header class="section-head">
+          <h1 id="tpl-title" class="page-title">Templates</h1>
+          <p class="page-sub">Ready-to-go starter brackets. Pick one and jump straight into the builder.</p>
+        </header>
+
+        <div class="tpl-grid" id="tpl-grid"><!-- populated by JS --></div>
+      </div>
+    </section>
+
+    <!-- =============== ABOUT =============== -->
+    <section id="about" class="view view-about" aria-labelledby="about-title" hidden>
+      <div class="container about-grid">
+        <header class="section-head">
+          <h1 id="about-title" class="page-title">About BracketForge</h1>
+          <p class="page-sub">A lightweight, local-first bracket studio for sports, hobbies, and everything in between.</p>
+        </header>
+
+        <div class="about-cols">
+          <article class="about-card">
+            <h3>How it works</h3>
+            <ol class="about-list">
+              <li>Pick a bracket size (4, 8, 16, 32, or 64).</li>
+              <li>Enter your participants one by one or paste a full list.</li>
+              <li>Shuffle for random seeding, or leave the order as-is.</li>
+              <li>Click a name in any matchup to advance it.</li>
+              <li>Swap themes at any time — your data is safe.</li>
+              <li>Print to PDF or download your bracket as an SVG.</li>
+            </ol>
+          </article>
+
+          <article class="about-card">
+            <h3>Use cases</h3>
+            <ul class="about-list">
+              <li>Office March Madness pools.</li>
+              <li>Fantasy leagues &amp; draft tournaments.</li>
+              <li>Movie / song / snack showdowns with friends.</li>
+              <li>Video game character matchups.</li>
+              <li>Hobby group contests &amp; rankings.</li>
+            </ul>
+          </article>
+
+          <article class="about-card">
+            <h3>Tips</h3>
+            <ul class="about-list">
+              <li>Use the bulk paste for quick setup.</li>
+              <li>Save progress by using "Print / Save PDF".</li>
+              <li>Your in-progress bracket auto-saves in your browser.</li>
+              <li>Try Dark Arena or Championship Gold for a premium feel.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" role="contentinfo">
+    <div class="container foot-inner">
+      <span>&copy; <span id="foot-year"></span> BracketForge · Local-first bracket studio</span>
+      <span class="foot-note">Built with HTML, CSS, and vanilla JS — no tracking, no accounts.</span>
+    </div>
+  </footer>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
